@@ -176,7 +176,13 @@ fun ProductDetailScreen() {
                         .fillMaxWidth()
                         .height(56.dp)
                         .background(Color.Black, RoundedCornerShape(16.dp))
-                        .clickable {},
+                        .clickable {
+                            if (selectedSize == null) {
+                                Toast.makeText(context, "Please select a size!", Toast.LENGTH_SHORT).show()
+                            } else {
+                                Toast.makeText(context, "Added to cart! Size: $selectedSize", Toast.LENGTH_SHORT).show()
+                            }
+                        },
                     contentAlignment = Alignment.Center
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
